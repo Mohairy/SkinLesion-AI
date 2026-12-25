@@ -1,0 +1,18 @@
+# Settings shared by every model. Change only by team agreement (see reports/protocol.md).
+seed: 42
+data:
+  root: data/processed/images    # small copies made by scripts/prepare_images.py
+  manifest: data/manifest.csv    # image_id,relative_path,label,group_id,split
+  num_workers: 4
+training:
+  optimizer: adamw
+  head_lr: 1.0e-3
+  backbone_lr: 1.0e-4            # for models that fine-tune a pretrained backbone
+  weight_decay: 1.0e-2
+  batch_size: 32
+  max_epochs: 15
+  patience: 3
+  selection_metric: macro_f1     # measured on validation, never on test
+evaluation:
+  threshold: 0.5
+output_dir: experiments/runs

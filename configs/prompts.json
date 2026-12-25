@@ -1,0 +1,13 @@
+{
+  "note": "Fixed before any image was scored. Do not edit after seeing results.",
+  "templates": [
+    "This is a skin image of {}",
+    "This is a dermoscopic image of {}",
+    "a dermoscopy photo of {}",
+    "a dermatology image showing {}"
+  ],
+  "classes": {
+    "benign": ["a benign skin lesion", "a non-cancerous skin lesion", "a benign mole"],
+    "malignant": ["a malignant skin lesion", "a cancerous skin lesion", "a malignant melanoma"]
+  }
+}

@@ -1,0 +1,19 @@
+# Data and large artifacts
+data/raw/
+data/processed/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Secrets / editors
+.env
+.vscode/
+.claude/
