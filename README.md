@@ -52,6 +52,7 @@ python -m pytest
 ```
 
 ## For the other models
+- Start your own branch from `main`: `git switch -c feature/<your model>`.
 - Return scores of shape `[B, 2]`: column 0 = benign, column 1 = malignant.
 - Take the learning rates, epochs and other settings from `configs/base.yaml`.
 - Save `predictions_val.csv` with `image_id,label,p_malignant,prediction` in `experiments/runs/<your run>/`.
