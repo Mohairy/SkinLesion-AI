@@ -1,0 +1,2 @@
+# Keep data files byte-for-byte the same on every computer
+*.csv -text

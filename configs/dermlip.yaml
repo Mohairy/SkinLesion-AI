@@ -1,0 +1,7 @@
+model:
+  name: dermlip
+  repo_id: redlessone/DermLIP_ViT-B-16
+  revision: 2509ca14a9971bdee4a1e35d8c107754fd158631   # pinned so everybody gets identical weights
+  prompts: configs/prompts.json
+  encode_batch_size: 64
+  cache_dir: data/processed/embeddings

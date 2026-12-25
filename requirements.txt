@@ -1,0 +1,13 @@
+torch>=2.4
+torchvision>=0.19
+open_clip_torch==4.3.0
+huggingface_hub
+safetensors
+numpy
+pandas
+scikit-learn
+pillow
+pyyaml
+pytest
+networkx
+opencv-python-headless
