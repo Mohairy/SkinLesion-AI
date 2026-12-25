@@ -38,13 +38,20 @@ Put `Skin2025.zip` and `skin2025_metadata.csv` from https://data.mendeley.com/da
 `python -m scripts.run_all` runs every step. It refuses to run while `data/manifest.csv` exists.
 </details>
 
+## DermLIP
+Accept the terms at https://huggingface.co/redlessone/DermLIP_ViT-B-16 and run `hf auth login` once. Then:
+```
+python -m scripts.run_dermlip --experiment e1
+python -m scripts.run_dermlip --experiment e2
+python -m scripts.check_shortcuts
+```
+
 ## Tests
 ```
 python -m pytest
 ```
 
 ## For the other models
-- Start your own branch from this one: `git switch -c feature/<your model>`.
 - Return scores of shape `[B, 2]`: column 0 = benign, column 1 = malignant.
 - Take the learning rates, epochs and other settings from `configs/base.yaml`.
 - Save `predictions_val.csv` with `image_id,label,p_malignant,prediction` in `experiments/runs/<your run>/`.
