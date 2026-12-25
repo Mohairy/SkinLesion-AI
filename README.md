@@ -12,8 +12,12 @@ pip install -r requirements.txt
 Install the GPU version of PyTorch from pytorch.org if you have an NVIDIA GPU.
 
 ## Data
-1. Get `SkinLesion_small_images.zip` (482 MB) from Mohanad and unzip it into `data/processed/`, so that the photos are in
-   `data/processed/images/`. You do not need the 9 GB dataset.
+1. Put `SkinLesion_small_images.zip` (482 MB) in `data/processed/`. Do not unzip it yourself. Then run:
+   ```
+   python -m scripts.get_photos
+   ```
+   It puts the photos in the right place and checks them. If the zip is not there, it tries to download it from GitHub.
+   You do not need the 9 GB dataset.
 2. The final split is already here: `data/manifest.csv`. **Everyone must use this file. Do not change it or make it again.**
 
 Load the data like this:

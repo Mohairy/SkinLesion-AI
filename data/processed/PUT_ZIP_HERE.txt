@@ -1,0 +1,6 @@
+Put SkinLesion_small_images.zip in this folder. Do not unzip it yourself.
+Then run this in the terminal, from the SkinLesion-AI folder:
+
+python -m scripts.get_photos
+
+If the zip is not here, the script tries to download it from GitHub.

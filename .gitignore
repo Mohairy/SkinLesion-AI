@@ -1,6 +1,7 @@
 # Data and large artifacts
 data/raw/
-data/processed/
+data/processed/*
+!data/processed/PUT_ZIP_HERE.txt
 *.pt
 *.pth
 *.ckpt
