@@ -1,0 +1,4 @@
+name,images,macro_f1,roc_auc,malignant_recall,specificity
+no lesion: hospital only,2138,0.876,0.959,0.754,1.0
+no lesion: photo size only,2138,0.95,0.988,1.0,0.9
+no lesion: hospital + size,2138,1.0,1.0,1.0,1.0
