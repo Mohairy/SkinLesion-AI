@@ -1,0 +1,13 @@
+{
+  "number_of_images": 4783,
+  "macro_f1": 0.636827857529151,
+  "accuracy": 0.6416475015680535,
+  "balanced_accuracy": 0.6855110748561155,
+  "malignant_recall": 0.4451909476661952,
+  "specificity": 0.9258312020460358,
+  "roc_auc": 0.831742856419365,
+  "true_benign": 1810,
+  "false_alarm": 145,
+  "missed_cancer": 1569,
+  "caught_cancer": 1259
+}

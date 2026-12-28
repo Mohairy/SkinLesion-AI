@@ -44,7 +44,9 @@ Almost every hospital in Skin2025 supplied only one class. For example, all 5,34
 size, never the lesion, reaches macro F1 above 0.99 on validation (`python -m scripts.check_shortcuts`).
 
 - A high `val` or `test` score does **not** prove that a model recognises cancer.
-- **Always report `test` and `external` side by side.** A large drop on `external` means that the model relied on hospital style.
+- **Always report `test` and `external` side by side.** A large drop on `external` suggests that the
+  model relied on hospital style, but it is not proof: the external images are also harder. DermLIP zero-shot, which never
+  trained on our data, drops too (ROC-AUC 0.890 to 0.832).
 - `external` is fairer but not perfect: its hospitals also supplied one class each, and all its cancer images are labelled
   "Anonymous", so their hospital is unknown.
 - Never give a model the hospital name or the original photo size.
@@ -91,4 +93,4 @@ never scored separately, and no setting was chosen from them.
 - DermLIP was pretrained partly on public skin datasets. Its sources do not say whether ISIC images
   were included, so overlap with our test images is possible and must be disclosed.
 
-Final results are not available yet. They must be made again on the final split.
+Results and analysis: [dermlip.md](dermlip.md).
