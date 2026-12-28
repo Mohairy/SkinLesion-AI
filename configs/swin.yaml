@@ -1,0 +1,6 @@
+model:
+  name: swin_t
+  weights: Swin_T_Weights.IMAGENET1K_V1
+  input_size: 224
+  num_classes: 2
+  unfreeze_stage_e2: features.7
