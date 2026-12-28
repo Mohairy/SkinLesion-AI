@@ -1,0 +1,76 @@
+{
+  "settings": {
+    "config": {
+      "seed": 123,
+      "data": {
+        "root": "data/processed/images",
+        "manifest": "data/manifest.csv",
+        "num_workers": 4
+      },
+      "training": {
+        "optimizer": "adamw",
+        "head_lr": 0.001,
+        "backbone_lr": 0.0001,
+        "weight_decay": 0.01,
+        "batch_size": 32,
+        "max_epochs": 15,
+        "patience": 3,
+        "selection_metric": "macro_f1"
+      },
+      "evaluation": {
+        "threshold": 0.5
+      },
+      "output_dir": "experiments/runs",
+      "model": {
+        "name": "dermlip",
+        "repo_id": "redlessone/DermLIP_ViT-B-16",
+        "revision": "2509ca14a9971bdee4a1e35d8c107754fd158631",
+        "prompts": "configs/prompts.json",
+        "encode_batch_size": 64,
+        "cache_dir": "data/processed/embeddings"
+      }
+    },
+    "prompts": {
+      "benign": [
+        "This is a skin image of a benign skin lesion",
+        "This is a skin image of a non-cancerous skin lesion",
+        "This is a skin image of a benign mole",
+        "This is a dermoscopic image of a benign skin lesion",
+        "This is a dermoscopic image of a non-cancerous skin lesion",
+        "This is a dermoscopic image of a benign mole",
+        "a dermoscopy photo of a benign skin lesion",
+        "a dermoscopy photo of a non-cancerous skin lesion",
+        "a dermoscopy photo of a benign mole",
+        "a dermatology image showing a benign skin lesion",
+        "a dermatology image showing a non-cancerous skin lesion",
+        "a dermatology image showing a benign mole"
+      ],
+      "malignant": [
+        "This is a skin image of a malignant skin lesion",
+        "This is a skin image of a cancerous skin lesion",
+        "This is a skin image of a malignant melanoma",
+        "This is a dermoscopic image of a malignant skin lesion",
+        "This is a dermoscopic image of a cancerous skin lesion",
+        "This is a dermoscopic image of a malignant melanoma",
+        "a dermoscopy photo of a malignant skin lesion",
+        "a dermoscopy photo of a cancerous skin lesion",
+        "a dermoscopy photo of a malignant melanoma",
+        "a dermatology image showing a malignant skin lesion",
+        "a dermatology image showing a cancerous skin lesion",
+        "a dermatology image showing a malignant melanoma"
+      ]
+    },
+    "manifest_fingerprint": "e1812699d9806f798aeb5032050afd608ec52beaa946868a54e6175ca64e858a"
+  },
+  "mode": "supervised",
+  "trainable_parameters": 1026,
+  "input_transform": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])\n)",
+  "environment": {
+    "git_commit": "6719913b0bfbc79058c43e37327dc3e555c949c7",
+    "has_uncommitted_changes": true,
+    "python": "3.13.13",
+    "torch": "2.11.0+cu128",
+    "open_clip": "4.3.0",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  }
+}
