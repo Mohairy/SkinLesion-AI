@@ -11,32 +11,14 @@ import os
 
 import pandas as pd
 import torch
-from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_matrix, f1_score,
-                             roc_auc_score)
 
 from src.data.dataset import load_manifest
 from src.data.embeddings import get_features
+from src.evaluation.metrics import compute_metrics, save_confusion_matrix
 from src.models.dermlip import LinearProbe, ZeroShotHead, encode_classes, load_dermlip, load_prompts
 from src.training.reproducibility import file_fingerprint, get_environment, set_seed
 from src.training.train_probe import get_probabilities, train_probe
 from src.utils.config import load_config
-
-
-def calculate_metrics(labels, predictions, probabilities):
-    tn, fp, fn, tp = confusion_matrix(labels, predictions, labels=[0, 1]).ravel()
-    return {
-        "number_of_images": len(labels),
-        "macro_f1": f1_score(labels, predictions, average="macro"),
-        "accuracy": accuracy_score(labels, predictions),
-        "balanced_accuracy": balanced_accuracy_score(labels, predictions),
-        "malignant_recall": float(tp / (tp + fn)),  # cancers that we caught
-        "specificity": float(tn / (tn + fp)),       # benign lesions that we cleared
-        "roc_auc": roc_auc_score(labels, probabilities),
-        "true_benign": int(tn),
-        "false_alarm": int(fp),
-        "missed_cancer": int(fn),
-        "caught_cancer": int(tp),
-    }
 
 
 def save_json(path, data):
@@ -86,6 +68,7 @@ def run(experiment, split, config):
     )
 
     # Build the head: text comparison (e1) or trained layer (e2)
+    set_seed(config["seed"])  # again, so making new features cannot change the training
     if experiment == "e1":
         class_vectors = encode_classes(clip_model, tokenizer, prompts, device)
         scale = clip_model.logit_scale.exp().item()
@@ -109,7 +92,7 @@ def run(experiment, split, config):
     probabilities = get_probabilities(head, features).cpu().numpy()
     predictions = (probabilities >= threshold).astype(int)
     labels = labels.cpu().numpy()
-    metrics = calculate_metrics(labels, predictions, probabilities)
+    metrics = compute_metrics(labels, probabilities, threshold)  # the same scoring code for all models
 
     # Save everything
     results = pd.DataFrame({
@@ -128,6 +111,7 @@ def run(experiment, split, config):
             "environment": get_environment(),
         })
     save_json(f"{folder}/metrics_{split}.json", metrics)
+    save_confusion_matrix(metrics, f"{folder}/confusion_{split}.png", f"DermLIP {experiment} ({split})")
     print(json.dumps(metrics, indent=2))
     return metrics
 

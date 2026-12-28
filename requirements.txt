@@ -11,3 +11,4 @@ pyyaml
 pytest
 networkx
 opencv-python-headless
+matplotlib

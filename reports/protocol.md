@@ -73,6 +73,11 @@ Splits are `train`, `val`, `test` and `external`. This file is final. Nobody cha
 ## Test set rule
 Choose settings with `val` only. Use `test` and `external` once each, after all settings are locked.
 
+**Disclosure:** before the final split existed, some images that are now in `test` were scored while we compared two ways of
+preparing the images (Vienna, Barcelona and London only), and on early versions of the split. No final model was scored on
+`test` at that time. Photos from the `external` hospitals were also part of those early split versions, but
+never scored separately, and no setting was chosen from them.
+
 ## DermLIP experiments
 - Checkpoint: `redlessone/DermLIP_ViT-B-16`, revision `2509ca14a9971bdee4a1e35d8c107754fd158631`.
   Non-commercial research only; do not redistribute the weights.
@@ -81,6 +86,8 @@ Choose settings with `val` only. Use `test` and `external` once each, after all 
 - **E2, linear probe:** the image encoder stays frozen and one linear layer is trained on its features.
   Text is not used, because the layer learns the two classes directly from the training labels.
 - Report E1 separately from the supervised models.
+- Decided before the final evaluation: nothing is tuned after validation. Seed 42 is the main result. E2 is repeated with
+  seeds 123 and 2026 to show how stable it is. E1 has no training, so it needs no repeats.
 - DermLIP was pretrained partly on public skin datasets. Its sources do not say whether ISIC images
   were included, so overlap with our test images is possible and must be disclosed.
 
