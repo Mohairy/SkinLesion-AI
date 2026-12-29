@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "seed": 42,
+    "model": {
+      "name": "lggcnet",
+      "weights": "none",
+      "input_size": 224,
+      "num_classes": 2,
+      "removed_in_e2": "graph_attention"
+    },
+    "training": {
+      "optimizer": "adamw",
+      "head_lr": 0.001,
+      "backbone_lr": 0.0001,
+      "weight_decay": 0.01,
+      "batch_size": 32,
+      "max_epochs": 15,
+      "patience": 3,
+      "selection_metric": "macro_f1"
+    },
+    "threshold": 0.5,
+    "manifest_fingerprint": "e1812699d9806f798aeb5032050afd608ec52beaa946868a54e6175ca64e858a"
+  },
+  "experiment": "e1",
+  "mode": "supervised, trained from scratch",
+  "parameters": 808070,
+  "best_epoch": 3,
+  "epochs_run": 6,
+  "training_minutes": 25.3,
+  "peak_gpu_memory_gb": 1.62,
+  "precision": "mixed (float16)",
+  "num_workers": 0,
+  "environment": {
+    "git_commit": "fad57637ea4f3b377271a3d63fac39fe8f0116d1",
+    "has_uncommitted_changes": true,
+    "python": "3.13.2",
+    "torch": "2.13.0+cu126",
+    "open_clip": "4.3.0",
+    "gpu": "NVIDIA GeForce RTX 2050"
+  }
+}

@@ -1,0 +1,6 @@
+model:
+  name: lggcnet
+  weights: none                  # trained from scratch, no pretrained weights exist
+  input_size: 224
+  num_classes: 2
+  removed_in_e2: graph_attention
