@@ -4,6 +4,7 @@ data/processed/*
 !data/processed/PUT_ZIP_HERE.txt
 checkpoints/
 models_cache/
+e3_bundle.zip
 *.pt
 *.pth
 *.ckpt
