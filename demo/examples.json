@@ -1,0 +1,6 @@
+[
+  {"file": "ISIC_9052729.jpg", "truth": "benign", "title": "Mole", "place": "Known hospital"},
+  {"file": "ISIC_0035902.jpg", "truth": "malignant", "title": "Melanoma", "place": "Known hospital"},
+  {"file": "ISIC_7876737.jpg", "truth": "benign", "title": "Mole", "place": "New hospital"},
+  {"file": "ISIC_0021187.jpg", "truth": "malignant", "title": "Early melanoma", "place": "New hospital"}
+]

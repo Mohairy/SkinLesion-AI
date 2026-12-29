@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkinLesion-AI demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%232b1020'/><circle cx='16' cy='16' r='10' fill='%23f4b09c'/><circle cx='17' cy='15' r='4.5' fill='%238e1238'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="band">
+  <a class="logo" href="#try">SkinLesion-AI</a>
+  <nav>
+    <a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#data">Data</a><a href="#limits">Limits</a>
+  </nav>
+</header>
+
+<main>
+<section id="try" class="band">
+  <div class="intro">
+    <h1>Is this skin lesion benign or malignant?</h1>
+    <p>Add a close-up photo and see what our DermLIP model says, and why. This is a research demo, not a medical tool.</p>
+  </div>
+
+  <div class="tool">
+    <div class="scope">
+      <div class="ring" id="ring">
+        <svg id="ticks" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <div class="lens" id="lens">
+          <canvas id="view" width="560" height="560" hidden aria-label="Your photo. Drag to move it."></canvas>
+          <label id="drop" for="file">
+            <svg viewBox="0 0 48 48" width="44" aria-hidden="true"><path d="M24 33V11m0 0-9 9m9-9 9 9M9 32v7h30v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>Choose a photo</b>
+            <span>or drop it here, or paste it with Ctrl+V</span>
+          </label>
+          <input id="file" type="file" accept="image/*">
+        </div>
+      </div>
+      <div class="zoom" id="zoomRow" hidden>
+        <label for="zoom">Zoom</label>
+        <input id="zoom" type="range" min="1" max="6" step="0.05" value="1">
+        <button id="change" type="button" class="plain">Change photo</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel" aria-live="polite">
+      <div id="start">
+        <h2>For a good result</h2>
+        <ul>
+          <li>Use a <b>dermoscopic</b> photo: a close-up taken through a skin lens. The model learned only from these.</li>
+          <li>Zoom and drag until the lesion fills most of the circle.</li>
+          <li>Avoid text, watermarks and several lesions in one photo.</li>
+        </ul>
+        <button id="check" type="button" class="main" disabled>Check this photo</button>
+        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+      <div id="working" hidden><div class="spin"></div><p>Looking at the photo...</p></div>
+      <div id="result" hidden>
+        <div id="notice" class="notice" hidden><b></b><p></p><button type="button" class="plain" id="anyway">Show the answer anyway</button></div>
+        <div id="answer">
+          <p class="small">The model says</p>
+          <h2 id="verdict"></h2>
+          <p id="truth" class="truth" hidden></p>
+          <div class="scale" id="scale2"></div>
+          <p id="meaning"></p>
+        </div>
+        <button id="again" type="button" class="main">Try another photo</button>
+      </div>
+    </div>
+  </div>
+
+  {% if examples %}
+  <div class="examples">
+    <h2>Or try a real example</h2>
+    <div class="row">
+      {% for e in examples %}
+      <button type="button" class="example" data-number="{{ e.number }}" data-truth="{{ e.truth }}">
+        <img src="{{ url_for('example', number=e.number) }}" alt="" width="76" height="76">
+        <span><b>{{ e.title }}</b><br>{{ e.place }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section id="why" class="band" hidden>
+  <h2>Why did it say that?</h2>
+  <div class="three">
+    <figure>
+      <img id="seen" alt="The photo after preparation">
+      <figcaption><b>What the model sees</b>The photo is cut to a square, any dark lens frame is removed, and it is made smaller.</figcaption>
+    </figure>
+    <figure>
+      <canvas id="map" width="448" height="448" aria-label="Important areas are bright"></canvas>
+      <figcaption><b>What mattered most</b>We hid one part at a time. The bright parts are where hiding changed the answer most. It shows where the model looked, not whether it is right.</figcaption>
+    </figure>
+    <div class="second">
+      <b>A second method</b>
+      <p>Zero-shot DermLIP never trained on our photos. It compares the photo with sentences.</p>
+      <div class="scale" id="scale1"></div>
+      <p id="agree"></p>
+      <b>Closest sentences</b>
+      <ol id="sentences"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <h2>How DermLIP reads a photo</h2>
+  <p class="lead">DermLIP was already trained on skin photos and their descriptions. We keep it frozen and use it in two ways.</p>
+  <div class="flow">
+    <div class="step"><div class="art" id="patches"></div><b>196 patches</b><span>The photo becomes 224 x 224 pixels and is cut into small squares of 16 x 16.</span></div>
+    <div class="step"><div class="art blocks" id="blocks"></div><b>12 transformer blocks</b><span>In each block, every patch looks at all the others. This part has 86 million parameters.</span></div>
+    <div class="step"><div class="art"><canvas id="bars" width="256" height="256" aria-label="The 512 numbers of the photo"></canvas></div><b>512 numbers</b><span id="barsText">The photo is now a short list of numbers. Check a photo to see its own pattern here.</span></div>
+  </div>
+  <div class="ways">
+    <div><h3>Linear probe: the main answer</h3><p>One small layer with 1,026 parameters learned from 9,974 labelled photos to turn the 512 numbers into benign or malignant.</p></div>
+    <div><h3>Zero-shot: the second method</h3><p>The text part of DermLIP turns 24 sentences into numbers too, such as "a dermoscopy photo of a benign mole". The class whose sentences are closer wins. Nothing is trained.</p></div>
+  </div>
+</section>
+
+<section id="results" class="band">
+  <h2>Six models, tested on hospitals they have never seen</h2>
+  <p class="lead">The trained models do well on new patients from known hospitals. Every model drops at new hospitals.</p>
+  <div class="controls" role="group" aria-label="Choose a score">
+    <button type="button" data-score="f1" aria-pressed="true">Overall score (macro F1)</button>
+    <button type="button" data-score="recall" aria-pressed="false">Cancers found</button>
+  </div>
+  <p class="legend"><i class="new"></i>New hospitals <i class="known"></i>Known hospitals, new patients</p>
+  <div id="chart"></div>
+  <p class="note">Seed 42, threshold 0.5. The live demo uses DermLIP. The other models' scores come from their saved test results.</p>
+</section>
+
+<section id="data" class="band">
+  <h2>19,033 photos, split by patient</h2>
+  <p class="lead">The photos come from the public Skin2025 dataset. Photos that we know show the same patient or the same lesion stay together. Some photos have no patient ID, so we cannot be completely sure.</p>
+  <p class="key"><i class="g"></i>Benign <i class="m"></i>Malignant</p>
+  <div id="splits"></div>
+  <div class="ways">
+    <div><h3>The hidden problem</h3><p>Almost every hospital sent only benign or only malignant photos. A model can learn the style of a hospital instead of the disease. A simple classifier that saw only the hospital and the photo size, never the lesion, scored above 0.99.</p></div>
+    <div><h3>What we did about it</h3><p>We cut off the black lens frame, gave all photos the same size, removed photos that were not dermoscopic, and kept some hospitals only for the final test.</p></div>
+  </div>
+</section>
+
+<section id="limits" class="band">
+  <h2>What this demo cannot do</h2>
+  <div class="limits">
+    <div><b>53%</b><p>of the cancers at new hospitals were missed by this model. A "benign" answer does not mean that a lesion is safe.</p></div>
+    <div><b>2</b><p>answers only: benign or malignant. It does not name the disease.</p></div>
+    <div><b>1</b><p>kind of photo: dermoscopic. The dataset photos were also colour-corrected before we got them, so photos from the web can look different to the model.</p></div>
+  </div>
+  <p class="doctor">If a spot on your skin is new, changing, bleeding or worries you, show it to a doctor.</p>
+  <p class="foot">Your photo is checked on this computer. It is not saved or sent anywhere. <a href="https://github.com/Mohairy/SkinLesion-AI">See the code on GitHub</a></p>
+</section>
+</main>
+
+<script id="results-data" type="application/json">{{ results | tojson }}</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -18,6 +18,7 @@ On hospitals they have never seen, the same models fall to 0.44 to 0.69, mostly 
 - [How it works](#how-it-works)
 - [Models](#models)
 - [Results](#results)
+- [Demo website](#demo-website)
 - [Quick start](#quick-start)
 - [Repository structure](#repository-structure)
 - [Limitations](#limitations)
@@ -104,6 +105,22 @@ This raised external macro F1 from 0.606 to 0.693. Adapting its batch normalisat
 This result is not ranked with the others, because the adaptation step uses the external photos themselves.
 See the [MobileViT report](notebooks/mobilevit/README.md).
 
+## Demo website
+
+![The demo website after checking a photo](reports/figures/demo.png)
+
+Add a photo and see the DermLIP answer, the parts of the photo that mattered most, and the scores of all six models.
+The photo is checked on your own computer. It is not saved or sent anywhere.
+
+1. Accept the terms on the [DermLIP page](https://huggingface.co/redlessone/DermLIP_ViT-B-16) and run `hf auth login` (first time only).
+2. After [installing](#1-install), run:
+```bash
+python -m demo.app
+```
+On Windows you can also double-click `start_demo.bat`. The page opens at http://127.0.0.1:5000. No dataset or GPU is needed, but the example photos appear only if you have the dataset.
+
+The screenshot shows a real melanoma that the model gets wrong. The model learned only from dermoscopic photos, so be careful with other photos. The demo warns you when a photo looks unusual.
+
 ## Quick start
 
 ### 1. Install
@@ -155,6 +172,7 @@ if __name__ == "__main__":
 ## Repository structure
 ```
 configs/        Settings for each model, and the DermLIP sentences
+demo/           The demo website
 data/           The final split and the linked photo pairs
 experiments/    Saved predictions, scores and confusion matrices
 notebooks/      Training notebooks
