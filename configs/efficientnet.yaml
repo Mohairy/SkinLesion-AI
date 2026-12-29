@@ -1,0 +1,5 @@
+model:
+  name: efficientnet_b0
+  weights: EfficientNet_B0_Weights.IMAGENET1K_V1
+  input_size: 224
+  num_classes: 2
