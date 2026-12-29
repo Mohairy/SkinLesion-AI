@@ -1,0 +1,15 @@
+{
+  "model": "panderm_e2",
+  "mode": "supervised",
+  "seed": 42,
+  "threshold": 0.5,
+  "repo_id": "praveenprkollam/PanDerm-Weights",
+  "revision": "f1518936884b292cb224680547b94f326b5fcbb5",
+  "filename": "panderm_bb_data6_checkpoint-499.pth",
+  "license": "CC-BY-NC-ND-4.0",
+  "input_transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.228, 0.224, 0.225])\n)",
+  "total_encoder_params": 85807872,
+  "trainable_params": 197378,
+  "train_seconds": 5.68,
+  "cache_key": "7f642363eb72"
+}
